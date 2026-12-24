@@ -8,9 +8,6 @@ import type {
   SubjectComparison,
 } from '@/src/types/tka';
 
-export const PDF_URL =
-  '/assets/aistudio/DKHTKA_K05340118_20540177_23122026163312_54b90c99.pdf';
-
 export const SCHOOL_META = {
   kementerian: 'Kementerian Pendidikan Dasar dan Menengah',
   dinas: 'Dinas Pendidikan Kab. Banyuwangi',

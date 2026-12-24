@@ -1,6 +1,4 @@
-import { FileText } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { PdfPreviewModal } from '@/src/components/PdfPreviewModal';
 import { PredicateGuideSection } from '@/src/components/PredicateGuideSection';
 import { SearchPanel } from '@/src/components/SearchPanel';
 import { StudentResultCard } from '@/src/components/StudentResultCard';
@@ -12,7 +10,6 @@ export default function App() {
   const [selectedStudent, setSelectedStudent] = useState<StudentRecord | null>(
     null
   );
-  const [isPdfOpen, setIsPdfOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -21,8 +18,7 @@ export default function App() {
       if (
         e.key === '/' &&
         document.activeElement?.tagName !== 'INPUT' &&
-        document.activeElement?.tagName !== 'TEXTAREA' &&
-        !isPdfOpen
+        document.activeElement?.tagName !== 'TEXTAREA'
       ) {
         e.preventDefault();
         searchInputRef.current?.focus();
@@ -30,7 +26,7 @@ export default function App() {
     }
     window.addEventListener('keydown', handleGlobalKey);
     return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, [isPdfOpen]);
+  }, []);
 
   function handleSelectStudent(student: StudentRecord) {
     setSelectedStudent(student);
@@ -50,7 +46,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F3F7F6] text-[#0B2524]">
-      {/* Strict 3-zone top bar */}
+      {/* Clean top bar */}
       <header className="no-print sticky top-0 z-20 border-b border-[#D4E2DD] bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
           <a
@@ -83,15 +79,6 @@ export default function App() {
               Statistik Sekolah
             </a>
           </nav>
-
-          <button
-            type="button"
-            onClick={() => setIsPdfOpen(true)}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#115E59] focus-visible:ring-2 focus-visible:ring-[#0D9488] focus-visible:outline-none"
-          >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Dokumen Asli</span>
-          </button>
         </div>
       </header>
 
@@ -177,13 +164,6 @@ export default function App() {
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-5">
-            <button
-              type="button"
-              onClick={() => setIsPdfOpen(true)}
-              className="font-semibold whitespace-nowrap text-[#0F766E] transition-colors hover:underline"
-            >
-              Lihat PDF Resmi
-            </button>
             <a
               href="#cari-nilai"
               className="font-medium whitespace-nowrap text-[#4A6562] transition-colors hover:text-[#083234]"
@@ -193,8 +173,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      <PdfPreviewModal open={isPdfOpen} onClose={() => setIsPdfOpen(false)} />
     </div>
   );
 }

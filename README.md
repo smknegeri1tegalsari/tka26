@@ -8,7 +8,6 @@ Aplikasi ini **tidak memerlukan API key maupun database tambahan**, sehingga sia
 
 - Pencarian instan menggunakan nama lengkap (mendukung pencarian sebagian kata, bebas huruf besar/kecil, dan toleransi salah ketik ringan)
 - Seluruh 607 data peserta resmi DKHTKA sudah terbundel di `src/data/students.json`
-- Pratinjau & unduh berkas PDF resmi DKHTKA di `public/assets/aistudio/`
 - Grafik perbandingan profil nilai, panduan predikat, dan ringkasan agregat 21 mata pelajaran pilihan
 - Siap cetak ke PDF dengan format slip hasil individu
 
