@@ -1,0 +1,6 @@
+{
+  "name": "Portal Nilai TKA SMKN 1 Tegalsari 2026",
+  "description": "Aplikasi pencarian interaktif hasil Tes Kemampuan Akademik (TKA) SMK Tahun 2026 SMKN 1 Tegalsari berdasarkan nama lengkap siswa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
